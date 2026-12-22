@@ -1,5 +1,6 @@
 import polars as pl
 import streamlit as st
+from aiohttp import ClientResponseError
 from streamlit.logger import get_logger
 
 from fractal_feature_explorer.pages.setup_page._plate_advanced_selection import (
@@ -68,8 +69,14 @@ def build_plate_setup_df(plate_urls: list[str]) -> pl.DataFrame:
         plate_url = sanify_and_validate_url(plate_url)
         if plate_url is None:
             continue
-        plate = get_ome_zarr_plate(plate_url)
-        images_paths = plate.images_paths()
+        try:
+            plate = get_ome_zarr_plate(plate_url)
+            images_paths = plate.images_paths()
+        except ClientResponseError as e:
+            error_msg = f"Error loading plate at {plate_url} \n{e}"
+            st.error(error_msg)
+            logger.error(error_msg)
+            continue
         for path_in_plate in images_paths:
             image_url = f"{plate_url}/{path_in_plate}"
             image_url = sanify_and_validate_url(image_url)

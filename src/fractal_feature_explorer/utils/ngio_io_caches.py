@@ -7,6 +7,7 @@ import numpy as np
 import streamlit as st
 import urllib3
 import urllib3.util
+from aiohttp import ClientResponseError
 from ngio import (
     OmeZarrContainer,
     OmeZarrPlate,
@@ -83,7 +84,7 @@ def _get_http_store(
     try:
         logger.info(f"Attempting to open URL: {url}")
         store = fractal_fsspec_store(url, fractal_token=fractal_token)
-    except NgioValueError as e:
+    except (NgioValueError, ClientResponseError) as e:
         st.error(e)
         logger.error(e)
         return None
