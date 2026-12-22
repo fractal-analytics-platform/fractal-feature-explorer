@@ -787,6 +787,7 @@ wheels = [
 name = "fractal-feature-explorer"
 source = { editable = "." }
 dependencies = [
+    { name = "aiohttp" },
     { name = "matplotlib" },
     { name = "ngio" },
     { name = "orjson" },
@@ -810,6 +811,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "aiohttp" },
     { name = "devtools", marker = "extra == 'dev'" },
     { name = "matplotlib" },
     { name = "ngio", specifier = ">=1.1.0,<1.2.0" },
